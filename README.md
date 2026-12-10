@@ -14,11 +14,9 @@ Sistem manajemen apotek berbasis web untuk menggantikan pencatatan manual (buku/
 ## Tech Stack
 Java • Thymeleaf • HTML + CSS • MySQL • Figma (desain UI)
 
-## Tim – Kelompok 7
+## Tim – Kelompok 10
 Rafhael Januar Turnip (103112400209)<br>
-Zaffa Azzahra (103112400212)<br>
-Fauzan Rafif (103112400227)<br>
-Julian Putra (103112400241)<br>
-Christian Friday (20102073)<br>
+Bayu Adhi Nugroho (103112400237)<br>
+Thoriq Al-kayyis (103112400251)<br>
 
 ### Program Studi S1 Informatika, Universitas Telkom
