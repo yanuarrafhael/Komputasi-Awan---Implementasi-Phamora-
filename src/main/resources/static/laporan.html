@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Laporan - Pharmora</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sidebar.css">
+<link rel="stylesheet" href="tema.css">
+<script src="tema.js"></script>
+
+<style>
+  :root {
+    --bg: #E6F8F5;
+    --hijau-tua: #006B63;
+    --tosca: #20BFA9;
+    --putih: #FFFFFF;
+    --oranye: #F26A1B;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  html, body {
+    margin: 0;
+    background: var(--bg);
+  }
+
+  body {
+    zoom: 0.75;
+    overflow-x: hidden;
+  }
+
+  .layout {
+    display: flex;
+    height: calc(100vh / 0.75);
+    min-height: 900px;
+  }
+
+  .konten {
+    flex: 1;
+    padding: 35px 40px 50px 27px;
+    min-width: 0;
+  }
+
+  .atas {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .atas h1 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 600;
+    color: #000;
+  }
+
+  .atas p {
+    margin: 6px 0 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #000;
+  }
+
+  .pdf {
+    margin-top: 38px;
+    height: 38px;
+    padding: 0 22px;
+    background: var(--putih);
+    color: var(--hijau-tua);
+    border: 1px solid var(--tosca);
+    border-radius: 19px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 200ms ease-out, color 200ms ease-out;
+  }
+
+  .pdf:hover {
+    background: var(--tosca);
+    color: var(--putih);
+  }
+
+  .kartu-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 33px;
+    margin-top: 30px;
+  }
+
+  .stat {
+    height: 143px;
+    background: var(--putih);
+    border: 3px solid #000;
+    border-radius: 22px;
+    padding: 20px 22px;
+  }
+
+  .stat .judul {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--tosca);
+  }
+
+  .stat.oranye .judul,
+  .stat.oranye .ket {
+    color: var(--oranye);
+  }
+
+  .stat .angka {
+    font-size: 28px;
+    font-weight: 600;
+    color: #000;
+    margin: 14px 0 10px 12px;
+  }
+
+  .stat .ket {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--tosca);
+  }
+
+  .tab-row {
+    display: flex;
+    gap: 22px;
+    margin: 56px 0 0 4px;
+  }
+
+  .tab {
+    height: 36px;
+    padding: 0 30px;
+    background: var(--putih);
+    color: var(--hijau-tua);
+    border: 1px solid var(--tosca);
+    border-radius: 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 200ms ease-out, color 200ms ease-out;
+  }
+
+  .tab:hover,
+  .tab.aktif {
+    background: var(--tosca);
+    color: var(--putih);
+  }
+
+  .panel {
+    background: var(--putih);
+    border-radius: 0;
+    margin-top: 46px;
+    padding: 34px 22px 40px;
+    min-height: 550px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    background: var(--bg);
+    color: var(--hijau-tua);
+    font-size: 20px;
+    font-weight: 600;
+    text-align: left;
+    height: 51px;
+    padding: 0 10px;
+    border-bottom: 2px solid #777;
+  }
+
+  td {
+    color: var(--hijau-tua);
+    font-size: 20px;
+    font-weight: 600;
+    height: 51px;
+    padding: 8px 10px;
+    border-bottom: 1px solid #777;
+  }
+
+  tbody tr {
+    transition: background 200ms ease-out;
+  }
+
+  tbody tr:hover {
+    background: #f1fbf9;
+  }
+
+  .habis {
+    color: #c0392b;
+  }
+
+  .mau {
+    color: var(--oranye);
+  }
+
+  .kosong {
+    text-align: center;
+    padding: 30px;
+  }
+
+  @media print {
+    body {
+      zoom: 1;
+      background: white;
+    }
+
+    .sidebar,
+    .pdf,
+    .tab-row {
+      display: none !important;
+    }
+
+    .layout {
+      display: block;
+      height: auto;
+      min-height: 0;
+    }
+
+    .konten {
+      padding: 10px;
+    }
+
+    .panel {
+      margin-top: 20px;
+      min-height: 0;
+    }
+
+    .stat {
+      break-inside: avoid;
+    }
+
+    table {
+      width: 100%;
+    }
+
+    th, td {
+      font-size: 11px;
+      height: auto;
+      padding: 8px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="konten">
+
+    <div class="atas">
+      <div>
+        <h1>Laporan</h1>
+        <p>Pantau stok dan data kategori obat dalam satu tempat.</p>
+      </div>
+
+      <button class="pdf" onclick="window.print()">
+        Unduh PDF
+      </button>
+    </div>
+
+    <!-- Kartu Ringkasan -->
+    <div class="kartu-row">
+
+      <div class="stat">
+        <div class="judul">Total Obat</div>
+        <div class="angka" id="n-total">0</div>
+        <div class="ket">Jumlah Jenis Obat</div>
+      </div>
+
+      <div class="stat oranye">
+        <div class="judul">Stok Menipis</div>
+        <div class="angka" id="n-menipis">0</div>
+        <div class="ket">Perlu Perhatian</div>
+      </div>
+
+      <div class="stat oranye">
+        <div class="judul">Mau Kedaluwarsa</div>
+        <div class="angka" id="n-mau">0</div>
+        <div class="ket">Perlu Dicek</div>
+      </div>
+
+      <div class="stat oranye">
+        <div class="judul">Sudah Kedaluwarsa</div>
+        <div class="angka" id="n-sudah">0</div>
+        <div class="ket">Perlu Ditindaklanjuti</div>
+      </div>
+
+    </div>
+
+    <!-- Tab Laporan -->
+    <div class="tab-row">
+      <button class="tab aktif" onclick="pilih('stok', this)">
+        STOK
+      </button>
+
+      <button class="tab" onclick="pilih('kategori', this)">
+        KATEGORI
+      </button>
+    </div>
+
+    <!-- Tabel Laporan -->
+    <section class="panel">
+      <table>
+        <thead id="kepala"></thead>
+        <tbody id="isi"></tbody>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+<script src="sidebar.js"></script>
+
+<script>
+const BATAS_MENIPIS = 30;
+const BATAS_HARI = 90;
+
+let DATA_STOK = [];
+let DATA_KATEGORI = [];
+let RINGKASAN = {};
+
+// Menghitung sisa hari sebelum kedaluwarsa
+function sisaHari(o) {
+  if (!o.tglExpired) return null;
+
+  const sekarang = new Date();
+  sekarang.setHours(0, 0, 0, 0);
+
+  const tanggal = new Date(o.tglExpired + "T00:00:00");
+
+  return Math.round((tanggal - sekarang) / 86400000);
+}
+
+// Mengecek status obat
+function statusObat(o) {
+  const stok = Number(o.stok);
+  const sisa = sisaHari(o);
+
+  if (stok === 0) {
+    return ["Habis", "habis"];
+  }
+
+  if (sisa !== null && sisa < 0) {
+    return ["Kedaluwarsa", "habis"];
+  }
+
+  if (sisa !== null && sisa <= BATAS_HARI) {
+    return ["Mau kedaluwarsa", "mau"];
+  }
+
+  if (stok <= BATAS_MENIPIS) {
+    return ["Stok menipis", "mau"];
+  }
+
+  return ["Tersedia", ""];
+}
+
+// Mengamankan teks dari database
+function aman(teks) {
+  return String(teks ?? "-").replace(/[&<>"']/g, karakter => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[karakter]);
+}
+
+// Mengambil data laporan dari API
+async function ambilData() {
+  try {
+    const [resRingkasan, resStok, resKategori] = await Promise.all([
+      fetch("/api/laporan/ringkasan"),
+      fetch("/api/laporan/stok"),
+      fetch("/api/laporan/kategori")
+    ]);
+
+    if (!resRingkasan.ok || !resStok.ok || !resKategori.ok) {
+      throw new Error("Gagal mengambil data laporan");
+    }
+
+    RINGKASAN = await resRingkasan.json();
+    DATA_STOK = await resStok.json();
+    DATA_KATEGORI = await resKategori.json();
+
+    hitungKartu();
+    tampilStok();
+
+  } catch (error) {
+    console.error(error);
+
+    document.getElementById("isi").innerHTML =
+      '<tr><td colspan="6" class="kosong">Gagal mengambil data laporan dari database</td></tr>';
+  }
+}
+
+// Mengisi kartu ringkasan
+function hitungKartu() {
+  document.getElementById("n-total").textContent =
+    RINGKASAN.totalObat ?? 0;
+
+  document.getElementById("n-menipis").textContent =
+    RINGKASAN.stokMenipis ?? 0;
+
+  document.getElementById("n-mau").textContent =
+    RINGKASAN.mauKedaluwarsa ?? 0;
+
+  document.getElementById("n-sudah").textContent =
+    RINGKASAN.sudahKedaluwarsa ?? 0;
+}
+
+// Mengganti tab laporan
+function pilih(nama, tombol) {
+  document.querySelectorAll(".tab").forEach(t => {
+    t.classList.remove("aktif");
+  });
+
+  tombol.classList.add("aktif");
+
+  if (nama === "stok") {
+    tampilStok();
+  } else if (nama === "kategori") {
+    tampilKategori();
+  }
+}
+
+// Menampilkan tabel stok obat
+function tampilStok() {
+  const kolom = [
+    "NO",
+    "Nama Obat",
+    "Kategori",
+    "Stok",
+    "Status",
+    "Keterangan"
+  ];
+
+  const lebar = [7, 29, 18, 11, 17, 18];
+
+  document.getElementById("kepala").innerHTML =
+    "<tr>" +
+    kolom.map((k, i) =>
+      `<th style="width:${lebar[i]}%">${k}</th>`
+    ).join("") +
+    "</tr>";
+
+  const tbody = document.getElementById("isi");
+
+  if (DATA_STOK.length === 0) {
+    tbody.innerHTML =
+      '<tr><td colspan="6" class="kosong">Belum ada data obat</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = DATA_STOK.map((o, i) => {
+    const status = statusObat(o);
+
+    return `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${aman(o.namaObat)}</td>
+        <td>${aman(o.namaKategori)}</td>
+        <td>${aman(o.stok)}</td>
+        <td class="${status[1]}">${status[0]}</td>
+        <td>${aman(o.keterangan)}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+// Menampilkan tabel kategori
+function tampilKategori() {
+  const kolom = [
+    "NO",
+    "Nama Kategori",
+    "Jumlah Jenis Obat",
+    "Total Stok"
+  ];
+
+  const lebar = [10, 35, 30, 25];
+
+  document.getElementById("kepala").innerHTML =
+    "<tr>" +
+    kolom.map((k, i) =>
+      `<th style="width:${lebar[i]}%">${k}</th>`
+    ).join("") +
+    "</tr>";
+
+  const tbody = document.getElementById("isi");
+
+  if (DATA_KATEGORI.length === 0) {
+    tbody.innerHTML =
+      '<tr><td colspan="4" class="kosong">Belum ada data kategori</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = DATA_KATEGORI.map((k, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td>${aman(k.namaKategori)}</td>
+      <td>${aman(k.jumlahJenisObat)}</td>
+      <td>${aman(k.totalStok)}</td>
+    </tr>
+  `).join("");
+}
+
+// Mengambil data saat halaman dibuka
+ambilData();
+</script>
+
+</body>
+</html>

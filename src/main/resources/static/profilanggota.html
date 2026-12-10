@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Profil Anggota - Pharmora</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sidebar.css">
+<link rel="stylesheet" href="tema.css">
+<script src="tema.js"></script>
+
+<style>
+  :root {
+    --bg: #E6F8F5;
+    --hijau-tua: #006B63;
+    --tosca: #20BFA9;
+    --putih: #FFFFFF;
+    --oranye: #F26A1B;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  html, body {
+    margin: 0;
+    background: var(--bg);
+  }
+
+  body {
+    zoom: 0.75;
+    overflow-x: hidden;
+  }
+
+  .layout {
+    display: flex;
+    height: calc(100vh / 0.75);
+    min-height: 900px;
+  }
+
+  .konten {
+    flex: 1;
+    padding: 35px 40px 50px 27px;
+    min-width: 0;
+  }
+
+  /* Search bar */
+  .bar {
+    position: relative;
+    width: 760px;
+    max-width: 100%;
+    height: 34px;
+    background: var(--putih);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 10px;
+  }
+
+  .bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: #333;
+    background: transparent;
+  }
+
+  .bar input::placeholder {
+    color: #888;
+  }
+
+  /* Judul halaman */
+  .sapaan {
+    margin: 30px 0 0 0;
+    font-size: 36px;
+    font-weight: 600;
+    color: #000;
+  }
+
+  .deskripsi {
+    margin: 8px 0 0 0;
+    font-size: 15px;
+    color: var(--hijau-tua);
+  }
+
+  /* Daftar anggota */
+  .anggota-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 33px;
+    margin-top: 60px;
+  }
+
+  .kartu-anggota {
+    min-height: 230px;
+    background: var(--putih);
+    border: 3px solid #000;
+    border-radius: 22px;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: border-color 200ms ease-out,
+                background 200ms ease-out;
+  }
+
+  .kartu-anggota:hover {
+    border-color: var(--hijau-tua);
+    background: #f1fbf9;
+  }
+
+  .avatar {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: var(--hijau-tua);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .nama {
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--hijau-tua);
+    margin-bottom: 10px;
+  }
+
+  .nim {
+    font-size: 16px;
+    color: #555;
+  }
+
+  .label-nim {
+    color: var(--tosca);
+    font-weight: 600;
+    margin-right: 8px;
+  }
+
+  .kosong {
+    grid-column: 1 / -1;
+    background: var(--putih);
+    padding: 35px;
+    text-align: center;
+    color: var(--hijau-tua);
+    border-radius: 12px;
+    font-size: 16px;
+  }
+
+  @media (max-width: 1000px) {
+    .anggota-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 650px) {
+    .anggota-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <!-- Sidebar Phamora -->
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <!-- Konten utama -->
+  <main class="konten">
+
+    <div class="bar">
+      <svg width="18" height="18" viewBox="0 0 24 24"
+           fill="none" stroke="#000" stroke-width="2.6"
+           stroke-linecap="round">
+        <circle cx="10" cy="10" r="7"/>
+        <path d="M15 15 L21 21"/>
+      </svg>
+
+      <input
+        type="text"
+        id="cari"
+        placeholder="Cari nama atau NIM anggota..."
+        oninput="cariAnggota()"
+      >
+    </div>
+
+    <div class="sapaan">Profil Anggota</div>
+
+    <p class="deskripsi">
+      Daftar anggota kelompok pengembang aplikasi Pharmora.
+    </p>
+
+    <div class="anggota-row" id="daftarAnggota">
+
+      <div class="kartu-anggota" data-nama="nama anggota 1" data-nim="0000000001">
+        <div class="avatar">A</div>
+        <div class="nama">Nama Anggota 1</div>
+        <div class="nim">
+          <span class="label-nim">NIM</span>
+          0000000001
+        </div>
+      </div>
+
+      <div class="kartu-anggota" data-nama="nama anggota 2" data-nim="0000000002">
+        <div class="avatar">B</div>
+        <div class="nama">Nama Anggota 2</div>
+        <div class="nim">
+          <span class="label-nim">NIM</span>
+          0000000002
+        </div>
+      </div>
+
+      <div class="kartu-anggota" data-nama="nama anggota 3" data-nim="0000000003">
+        <div class="avatar">C</div>
+        <div class="nama">Nama Anggota 3</div>
+        <div class="nim">
+          <span class="label-nim">NIM</span>
+          0000000003
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<!-- Memanggil sidebar -->
+<script src="sidebar.js"></script>
+
+<script>
+  // Pencarian anggota berdasarkan nama atau NIM
+  function cariAnggota() {
+    const kata = document.getElementById("cari")
+      .value.toLowerCase().trim();
+
+    const kartu = document.querySelectorAll(".kartu-anggota");
+    let jumlah = 0;
+
+    kartu.forEach(item => {
+      const nama = item.dataset.nama.toLowerCase();
+      const nim = item.dataset.nim.toLowerCase();
+
+      const cocok = nama.includes(kata) || nim.includes(kata);
+
+      item.style.display = cocok ? "flex" : "none";
+
+      if (cocok) jumlah++;
+    });
+
+    const daftar = document.getElementById("daftarAnggota");
+    let pesan = document.getElementById("pesanKosong");
+
+    if (jumlah === 0) {
+      if (!pesan) {
+        pesan = document.createElement("div");
+        pesan.id = "pesanKosong";
+        pesan.className = "kosong";
+        pesan.textContent = "Anggota tidak ditemukan.";
+        daftar.appendChild(pesan);
+      }
+    } else if (pesan) {
+      pesan.remove();
+    }
+  }
+</script>
+
+</body>
+</html>
